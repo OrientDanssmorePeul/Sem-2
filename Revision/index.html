@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        console.log("Hello World");
+
+        let name = "Orient";
+
+        console.log(name)
+
+        let apples = 8
+
+        if(apples > 5){
+            console.log("We have more than five apples")
+        }else{
+            console.log("We do not have more than five apples")
+        }
+
+        apples > 10 ? console.log("We have more than five apples") : console.log("We do not have more than five apples")     
+        // OR
+        let message = apples > 5 ? "We have more than 5 apples" : "We do not have more than five apples"
+
+        let lapsNeeded = 10
+        let orient = 0
+        // for(let kenneth = 0; kenneth < lapsNeeded; kenneth++){
+        //     console.log(`Kenneth has run ${kenneth + 1} laps`)
+        //     orient++
+        //     console.log(`Orient has run ${orient} laps`)
+        //     orient++
+        //     console.log(`Orient has run ${orient} laps`)
+        // }
+
+        let kenneth = 0;
+        while(kenneth < lapsNeeded){
+            console.log(`Kenneth has run ${kenneth + 1} laps`)
+            orient++
+            console.log(`Orient has run ${orient} laps`)
+            orient++
+            console.log(`Orient has run ${orient} laps`)
+            kenneth++
+        }
+        function addTwoNumbers(num1, num2){
+            return num1 + num2
+        }
+
+        console.log(addTwoNumbers(5, 15))
+
+        // const addTwoNumbers = (num1, num2) => {
+        //     return num1 + num2
+        // }
+
+        const fruits = ["Apple","Banana","Orange","Kiwi","Peach"]
+
+        fruits.forEach((fruit, index) => {
+            console.log(fruit)
+        })
+
+        let myProfile = {
+            name: "Orient",
+            age: "!8",
+            occupation: "Student",
+            hobbies: ["Rock Climbing", "Gaming", "Coding"]
+        }
+
+        // console.log(myProfile)
+
+        // Object.entries(myProfile).forEach((keys, value) => {
+        //     console.log(`${keys}: ${value}`)
+        // });
+
+        for(let key in myProfile){
+            console.log(`${key}: ${myProfile[key]}`)
+        }
+    </script>
+</body>
+</html>
