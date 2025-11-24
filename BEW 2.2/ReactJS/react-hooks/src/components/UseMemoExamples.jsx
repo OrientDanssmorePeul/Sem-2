@@ -1,0 +1,136 @@
+import { useMemo, useState } from "react";
+const UseMemoExamples = () =>{
+    const [count, setCount] = useState(0)
+    const car = [
+        "Toyota Camry",
+        "Toyota Corolla",
+        "Toyota RAV4",
+        "Toyota Prius",
+        "Toyota Highlander",
+        "Toyota Vios",
+        "Honda Civic",
+        "Honda Accord",
+        "Honda CR-V",
+        "Honda Jazz",
+        "Honda HR-V",
+        "Honda City",
+        "Mazda 3",
+        "Mazda 6",
+        "Mazda CX-3",
+        "Mazda CX-5",
+        "Mazda CX-9",
+        "Nissan Almera",
+        "Nissan Teana",
+        "Nissan X-Trail",
+        "Nissan Navara",
+        "Nissan Leaf",
+        "Mitsubishi Triton",
+        "Mitsubishi Outlander",
+        "Mitsubishi ASX",
+        "Mitsubishi Pajero",
+        "Subaru Forester",
+        "Subaru XV",
+        "Subaru Outback",
+        "Subaru WRX",
+        "Subaru Impreza",
+        "Proton Saga",
+        "Proton Persona",
+        "Proton Iriz",
+        "Proton X50",
+        "Proton X70",
+        "Perodua Myvi",
+        "Perodua Axia",
+        "Perodua Bezza",
+        "Perodua Ativa",
+        "Perodua Aruz",
+        "BMW 320i",
+        "BMW 330e",
+        "BMW 520i",
+        "BMW 530e",
+        "BMW X1",
+        "BMW X3",
+        "BMW X5",
+        "BMW i4",
+        "BMW iX",
+        "Mercedes A200",
+        "Mercedes C200",
+        "Mercedes C300",
+        "Mercedes E200",
+        "Mercedes E300",
+        "Mercedes GLA200",
+        "Mercedes GLC300",
+        "Mercedes GLE450",
+        "Mercedes EQB",
+        "Mercedes EQS",
+        "Audi A3",
+        "Audi A4",
+        "Audi A6",
+        "Audi Q2",
+        "Audi Q5",
+        "Audi Q7",
+        "Audi e-tron",
+        "Volkswagen Golf",
+        "Volkswagen Polo",
+        "Volkswagen Jetta",
+        "Volkswagen Tiguan",
+        "Volkswagen Passat",
+        "Kia Cerato",
+        "Kia Optima",
+        "Kia Sportage",
+        "Kia Sorento",
+        "Kia Carnival",
+        "Hyundai Elantra",
+        "Hyundai Sonata",
+        "Hyundai Tucson",
+        "Hyundai Santa Fe",
+        "Hyundai Ioniq 5",
+        "Hyundai Ioniq 6",
+        "Ford Ranger",
+        "Ford Everest",
+        "Ford Mustang",
+        "Ford Focus",
+        "Ford Fiesta",
+        "Chevrolet Cruze",
+        "Chevrolet Malibu",
+        "Chevrolet Colorado",
+        "Chevrolet Camaro",
+        "Volvo XC40",
+        "Volvo XC60",
+        "Volvo XC90",
+        "Volvo S60",
+        "Volvo S90",
+        "Volvo C40 Recharge",
+        "Tesla Model 3",
+        "Tesla Model Y",
+        "Tesla Model S",
+        "Tesla Model X",
+        "Porsche 911",
+        "Porsche Cayenne",
+        "Porsche Macan",
+        "Porsche Taycan",
+        "Lexus ES250",
+        "Lexus NX200t",
+        "Lexus RX350",
+        "Lexus UX200",
+    ];
+
+    // WITHOUT USE MEMO
+    // const sortedCarsList = car.sort((a, b) => {
+    //     console.log("Sorting cars")
+    //     return a - b
+    // });
+
+    // WITH USE MEMO
+    const sortedCarsList = useMemo(() => {
+        return car.sort((a, b) => a - b)
+    }, [car])
+    return(
+        <>
+            <h1>A page with useMemo example</h1>
+            <div className="card">
+                <button onClick={() => setCount((count) => count + 1)}>count is {count}</button>
+            </div>
+        </>
+    )
+}
+export default UseMemoExamples

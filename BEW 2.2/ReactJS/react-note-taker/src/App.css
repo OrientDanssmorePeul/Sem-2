@@ -1,0 +1,19 @@
+.nav-link.active{
+  background-color: rgba(225, 225, 225, 0.2);
+  color: white !important;
+}
+nav .nav-link{
+    color: white;
+}
+nav .navbar-brand{
+    color: white;
+}
+#category{
+    font-size: medium;
+}
+#sortBy{
+    font-size: medium;
+}
+.group{
+    list-style: none;
+}
