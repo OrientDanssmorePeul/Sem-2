@@ -1,5 +1,8 @@
 import NoteCard from "./NoteCard";
 import { useState, useEffect } from "react";
+import {FormControl, InputLabel, Select, MenuItem, Container, Typography, Box} from "@mui/material"
+
+
 
 function Home() {
     const [notes, setNotes] = useState([
@@ -59,37 +62,51 @@ function Home() {
         sortedNotes = filterNote.sort((a, b) => a.title.localeCompare(b.title))
     }
 
-    console.log(sortedNotes)
+    const handleDelete = (noteId) => {
+        const updatedNotes = notes.filter((note) => note.id !== noteId);
+        setNotes(updatedNotes);
+        localStorage.setItem("notes", JSON.stringify(updatedNotes));
+    };
 
     return (
-        <div className="container mt-3">
-            <div className="row">
-                <div className="col-md-8">
-                    <h1>All Notes</h1>
-                </div>
-                <div className="col-md-4">
-                    <div className="d-flex gap-2">
-                        <select className="form-select" value={filter} onChange={(event) => setFilter(event.target.value)}>
-                            <option value="all">All Categories</option>
+        <>
+        <Container className="mt-4">
+            <Box className="d-flex justify-content-between flex-row">
+                <Typography variant="h3">Notes({notes.length})</Typography>
+                <Box className="d-flex gap-3" sx={{width: 400}}>
+                    <FormControl fullWidth >
+                        <InputLabel id="demo-simple-select-label">Category</InputLabel>
+                        <Select labelId="demo-simple-select-label" id="demo-simple-select" value={filter} label="Category" onChange={(event) => setFilter(event.target.value)}>
+                            <MenuItem value={"all"}>All Categories</MenuItem>
                             {categories.map((category, key) => (
-                                <option key={key} value={category}>{category}</option>
+                                <MenuItem key={key} value={category}>
+                                    {category}
+                                </MenuItem>
                             ))}
-                        </select>
-                        <select className="form-select" value={sort} onChange={(event) => setSort(event.target.value)}>
-                            <option value="none">Sort By</option>
+                        </Select>
+                    </FormControl>
+                    <FormControl fullWidth>
+                        <InputLabel id="demo-simple-select-label">Sort By</InputLabel>
+                        <Select labelId="demo-simple-select-label" id="demo-simple-select" value={sort} label="Sort" onChange={(event) => setSort(event.target.value)}>
+                            <MenuItem value={sort}>Sort By</MenuItem>
                             {sortingOption.map((option, key) => (
-                                <option key={key} value={option}>{option}</option>
+                                <MenuItem key={key} value={option}>
+                                    {option}
+                                </MenuItem>
                             ))}
-                        </select>
-                    </div>
-                </div>
-            </div>
-            <div className="row">
+                        </Select>
+                    </FormControl>                  
+                </Box>
+            </Box>
+            <Box className=" gap-3 d-flex flex-wrap mt-4">
                 {sortedNotes.map((note, key) => (
-                    <NoteCard key={key} noteId={note.id} noteTitle={note.title} noteCategory={note.category} noteDate={note.date} />
+                    <NoteCard key={key} noteId={note.id} noteTitle={note.title} noteCategory={note.category} noteDate={note.date} noteContent={note.content} onDelete={handleDelete}/>
                 ))}
-            </div>
-        </div>
+            </Box>       
+        </Container>
+ 
+        </>
+
     );
 }
 

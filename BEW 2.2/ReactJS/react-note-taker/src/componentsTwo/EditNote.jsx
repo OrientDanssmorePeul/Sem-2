@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router";
+import { TextField, FormControl, InputLabel, Select, MenuItem, Typography, Box, Container, Card } from "@mui/material";
+import Editor from "react-simple-wysiwyg";
 
 const EditNote = ({}) => {
     const { id } = useParams()
@@ -63,49 +65,37 @@ const EditNote = ({}) => {
     };
 
     return (
-        <div className="container mt-5">
-            <div className="row justify-content-center">
-                <div className="col-md-8 col-lg-6">
-                    <div className="card shadow">
-                        <div className="card-body">
-                            <h2 className="card-title text-center mb-4">Edit Note</h2>
-                            <form onSubmit={handleSubmit}>
-                                <div className="mb-3">
-                                    <label htmlFor="noteTitle" className="form-label">
-                                        Note Title
-                                    </label>
-                                    <input type="text" className="form-control" id="noteTitle" placeholder="Enter note title" value={title} onChange={(e) => setTitle(e.target.value)} />
-                                </div>
-                                <div className="mb-3">
-                                    <label htmlFor="noteCategory" className="form-label">
-                                        Category
-                                    </label>
-                                    <select className="form-control" id="noteCategory" value={category} onChange={(e) => setCategory(e.target.value)}>
-                                        <option value="">Select a category</option>
-                                        {categoryChoices.map((cat, index) => (
-                                            <option key={index} value={cat}>
-                                                {cat}
-                                            </option>
-                                        ))}
-                                    </select>
-                                </div>
-                                <div className="mb-3">
-                                    <label htmlFor="noteContent" className="form-label">
-                                        Note Content
-                                    </label>
-                                    <textarea className="form-control" id="noteContent" placeholder="Enter note content" value={content} onChange={(e) => setContent(e.target.value)} rows="10" />
-                                </div>
-                                <div className="d-grid">
-                                    <button type="submit" className="btn btn-primary">
-                                        Edit Note
-                                    </button>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <>
+            <Container>
+                <Typography variant="h4" className="my-4">Edit Note</Typography>
+                <Card>
+                    <form onSubmit={handleSubmit}>
+                        <Box className="m-4">
+                            <FormControl fullWidth>
+                                <TextField id="outlined-basic" label="Title" variant="outlined" value={title} onChange={(event) => setTitle(event.target.value)} />
+                            </FormControl>
+                            <FormControl fullWidth className="mt-3">
+                                <InputLabel id="demo-simple-select-label">Category</InputLabel>
+                                <Select labelId="demo-simple-select-label" id="demo-simple-select" value={category} label="Category" onChange={(event) => setCategory(event.target.value)}>
+                                    {categoryChoices.map((category, key) => (
+                                        <MenuItem key={key} value={category}>
+                                            {category}
+                                        </MenuItem>
+                                    ))}
+                                </Select>
+                            </FormControl>                    
+                        </Box>
+                        <Box className="m-4">
+                            <Editor  placeholder="Enter note content" value={content} onChange={(e) => setContent(e.target.value)} containerProps={{ style: { height: "300px" } }} />
+                        </Box>
+                        <button type="submit" className="btn btn-primary ms-4 mb-4">
+                                SAVE CHANGES
+                        </button>
+                    </form>                     
+                </Card>
+                
+            </Container>
+        </>
     );
 };
 

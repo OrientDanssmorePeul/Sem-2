@@ -1,32 +1,54 @@
 import { useNavigate } from "react-router";
+import { useEffect } from "react";
+import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
+import CardActions from "@mui/material/CardActions";
+import CardContent from "@mui/material/CardContent";
+import Button from "@mui/material/Button";
+import Typography from "@mui/material/Typography";
+import DeleteIcon from "@mui/icons-material/Delete";
+import EditIcon from "@mui/icons-material/Edit";
+import { Chip } from "@mui/material";
 
-const NoteCard = ({ noteId, noteTitle, noteCategory, noteDate }) => {
-    const navigate = useNavigate()
+const NoteCard = ({ noteId, noteTitle, noteCategory, noteDate, noteContent, onDelete }) => {
+    const navigate = useNavigate();
 
     const navigateToEdit = () => {
-        navigate(`/edit-note/${noteId}`)
-    }
+        navigate(`/edit-note/${noteId}`);
+    };
+
+    const handleDeleteClick = () => {
+        onDelete(noteId);
+    };
+    const card = (
+        <>
+            <CardContent>
+                <Typography variant="h5">{noteTitle}</Typography>
+                <Typography variant="p">
+                    <Chip label={noteCategory} />
+                </Typography>
+                <Typography variant="body2" gutterBottom sx={{ color: "text.secondary" }}>
+                    {noteDate}
+                </Typography>
+            </CardContent>
+            <CardActions>
+                <Button size="small" onClick={navigateToEdit}>
+                    <EditIcon />
+                    EDIT
+                </Button>
+                <Button className="text-danger" size="small" onClick={handleDeleteClick}>
+                    <DeleteIcon />
+                    DELETE
+                </Button>
+            </CardActions>
+        </>
+    );
     return (
-        <div className="col-md-4 card mx-auto my-3">
-            <div className="card-body">
-                <h3 className="card-title">{noteTitle}</h3>
-
-                <p className="badge bg-dark rounded-pill">{noteCategory}</p>
-
-                <p className="text-gray fs-6">{noteDate}</p>
-
-                <div className="d-flex gap-2">
-                    <button className="btn btn-link text-primary p-0 text-decoration-none" onClick={navigateToEdit}>
-                        <i className="bi bi-pencil"></i>
-                        Edit
-                    </button>
-                    <button className="btn btn-link text-danger p-0 text-decoration-none">
-                        <i className="bi bi-trash"></i>
-                        Delete
-                    </button>
-                </div>
-            </div>
-        </div>
+        <>
+            <Box className="col-6 col-md-5 col-lg-3" sx={{width :"fit-content" }}>
+                <Card sx={{boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)'}} variant="outlined">{card}</Card>
+            </Box>    
+        </>
     );
 };
 

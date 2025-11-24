@@ -1,4 +1,7 @@
 import { useState, useEffect } from "react";
+import { Button, Card, Container, FormControl, TextField, Typography, Box } from "@mui/material";
+import DeleteIcon from "@mui/icons-material/Delete";
+import EditIcon from "@mui/icons-material/Edit";
 
 const Categories = () => {
     const [categories, setCategories] = useState([]);
@@ -24,28 +27,35 @@ const Categories = () => {
     };
 
     return (
-        <div className="container mt-5">
-            <h3 className="mb-4">Manage Categories</h3>
-            <div className="card p-4 shadow-sm">
-                <label className="fw-semibold">Add New Category</label>
-                <div className="input-group mb-4">
-                    <input className="form-control" placeholder="Category Name" value={newCategory} onChange={(e) => setNewCategory(e.target.value)} />
-                    <button className="btn btn-primary" type="button" onClick={handleAdd}>
-                        ADD
-                    </button>
-                </div>
-                <h6 className="fw-semibold mb-3">Existing Categories ({categories.length})</h6>
+        <>
+        <Container className="mt-4">
+            <Typography variant="h4">Manage Categories</Typography>
+            <Card className="p-4">
+                <Typography variant="h6">Add New Category</Typography>
+                <FormControl fullWidth className="d-flex flex-row gap-3">
+                    <TextField style={{flexGrow: 1}} id="outlined-basic" label="Category Name" variant="outlined" value={newCategory} onChange={(event) => setNewCategory(event.target.value)} />
+                    <Button className="text-light" sx={{ backgroundColor: '#1976d2' }} variant="contanied" onClick={handleAdd}>ADD</Button>
+                </FormControl>                    
+            </Card>
+            <Card className="p-4 mt-3">
+                <Typography variant="h6">Existing Categories ({categories.length})</Typography>
                 {categories.map((cat, i) => (
-                    <div key={i} className="d-flex justify-content-between align-items-center border-bottom py-2">
+                    <Box key={i} className="d-flex justify-content-between align-items-center border-bottom py-2">
                         <span>{cat}</span>
-                        <div className="d-flex gap-3">
-                            <i className="bi bi-pencil" style={{ cursor: "pointer" }}></i>
-                            <i className="bi bi-trash" style={{ cursor: "pointer" }} onClick={() => handleDelete(cat)}></i>
-                        </div>
-                    </div>
-                ))}
-            </div>
-        </div>
+                        <Box className="d-flex">
+                            <Button variant="container" style={{padding: "0px", width: "40px"}}><EditIcon className="text-secondary"/></Button>
+                            <Button variant="container" style={{padding: "0px"}} onClick={() => handleDelete(cat)}><DeleteIcon className="text-secondary" /></Button>
+                        </Box>
+                    </Box>
+                ))}  
+            </Card>
+
+          
+        </Container>
+    
+        
+        </>
+
     );
 };
 export default Categories;
